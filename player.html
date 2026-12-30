@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Clip player</title>
+  <link rel="icon" href="data:,">
+  <style>
+    /* Best size 1280 x 780: a 16:9 clip with a 60 px line under it. Everything scales with the width. */
+    html, body { margin: 0; height: 100%; overflow: hidden; background: transparent; }
+    body { display: grid; place-items: center; --w: min(100vw, calc(100vh / .609375)); }
+    main { width: var(--w); font-size: calc(var(--w) * .0171875); border-radius: .64em; overflow: hidden; background: #17151f; visibility: hidden; }
+    .on main { visibility: visible; }
+    .off main { opacity: 0; transition: opacity .35s; }
+    #video { width: 100%; aspect-ratio: 16 / 9; overflow: hidden; background: #000; }
+    /* The gap matters: Twitch's player stops after a second when anything touches it or fades it in. */
+    iframe { display: block; width: calc(100% - 4px); height: calc(100% - 4px); margin: 2px; border: 0; }
+    footer { display: flex; align-items: center; gap: .9em; height: calc(var(--w) * .046875); padding: 0 .9em; box-sizing: border-box; font: 500 1em/1 Manrope, system-ui, sans-serif; color: #a9a4b8; white-space: nowrap; }
+    #strong { min-width: 0; overflow: hidden; text-overflow: ellipsis; color: #fff; font-weight: 600; line-height: 1.4; }
+    #soft { flex: 1 1 0; min-width: 5.5em; overflow: hidden; text-overflow: ellipsis; line-height: 1.4; }
+    footer b { font-weight: 500; font-size: .82em; }
+  </style>
+</head>
+<body>
+  <main>
+    <div id="video"></div>
+    <!-- The small line on the right is ours. Your own copy? Change it or take it out. -->
+    <footer><span id="strong"></span><span id="soft"></span><b>clipsie.app/player</b></footer>
+  </main>
+  <script type="module" src="js/player.js"></script>
+</body>
+</html>
