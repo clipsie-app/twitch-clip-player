@@ -37,6 +37,8 @@ With `&m=so` the source stays invisible until you or a mod type `!so name` or `!
 
 You also want a clip on every raid, a card with picture and game, and different looks? Take the [Twitch shoutout clip player](https://github.com/clipsie-app/twitch-shoutout-clip-player).
 
+Save all your clips as MP4 files at once: [clipsie.app/tools/download-all-twitch-clips](https://clipsie.app/tools/download-all-twitch-clips), free, without an account.
+
 ## How it works
 
 - The page asks clipsie.app for the list of clips, because Twitch's API needs a key. It uses up to 100 of the most viewed clips of the time you chose.
